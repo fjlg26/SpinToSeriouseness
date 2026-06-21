@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://r8e5vdmp0k17"]
+
+[ext_resource type="Texture2D" uid="uid://doghmovcgeltw" path="res://graphics/map.png" id="1_ebmjs"]
+[ext_resource type="Script" uid="uid://4vxvmd16aeo1" path="res://Scenes/game.gd" id="1_wowpa"]
+[ext_resource type="PackedScene" uid="uid://dghd7rii024ea" path="res://Scenes/player.tscn" id="2_qxrlw"]
+[ext_resource type="PackedScene" uid="uid://bh01kagy05pno" path="res://Scenes/employee.tscn" id="5_wowpa"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wrm1d"]
+size = Vector2(10, 655.75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3dryh"]
+size = Vector2(404, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wowpa"]
+size = Vector2(409, 10)
+
+[node name="Game" type="Node2D" unique_id=1269974209]
+y_sort_enabled = true
+script = ExtResource("1_wowpa")
+metadata/_edit_vertical_guides_ = [384.0]
+metadata/_edit_horizontal_guides_ = [640.0]
+
+[node name="GoalZone" type="Area2D" parent="." unique_id=1257485432]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="GoalZone" unique_id=296396415]
+polygon = PackedVector2Array(-1, -2, 385, -2, 384, 123, 307, 122, 307, 89, 106, 90, 106, 123, -2, 125)
+
+[node name="Player" parent="." unique_id=37154898 groups=["player"] instance=ExtResource("2_qxrlw")]
+position = Vector2(241, 388)
+
+[node name="Objects" type="Node" parent="." unique_id=60202466]
+
+[node name="Map" type="Sprite2D" parent="Objects" unique_id=2064780387]
+texture = ExtResource("1_ebmjs")
+centered = false
+
+[node name="LeftLimit" type="StaticBody2D" parent="Objects/Map" unique_id=1829336954]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Objects/Map/LeftLimit" unique_id=1512614390]
+position = Vector2(-5, 322.75)
+shape = SubResource("RectangleShape2D_wrm1d")
+
+[node name="RightLimit" type="StaticBody2D" parent="Objects/Map" unique_id=2119149619]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Objects/Map/RightLimit" unique_id=1663214700]
+position = Vector2(389, 319.875)
+shape = SubResource("RectangleShape2D_wrm1d")
+
+[node name="DownLimit" type="StaticBody2D" parent="Objects/Map" unique_id=418062506]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Objects/Map/DownLimit" unique_id=1629222777]
+position = Vector2(188, 650)
+shape = SubResource("RectangleShape2D_3dryh")
+
+[node name="UpLimit" type="StaticBody2D" parent="Objects/Map" unique_id=1808658739]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Objects/Map/UpLimit" unique_id=1351188724]
+position = Vector2(194.5, -5)
+shape = SubResource("RectangleShape2D_wowpa")
+
+[node name="CarSpawners" type="Node" parent="Objects" unique_id=1904056725]
+
+[node name="Marker2D3" type="Marker2D" parent="Objects/CarSpawners" unique_id=1824892315]
+position = Vector2(410, 269)
+
+[node name="Marker2D4" type="Marker2D" parent="Objects/CarSpawners" unique_id=380822832]
+position = Vector2(410, 297)
+
+[node name="Marker2D5" type="Marker2D" parent="Objects/CarSpawners" unique_id=934672173]
+position = Vector2(410, 322)
+
+[node name="Marker2D6" type="Marker2D" parent="Objects/CarSpawners" unique_id=893747053]
+position = Vector2(409, 413)
+
+[node name="Marker2D7" type="Marker2D" parent="Objects/CarSpawners" unique_id=932786457]
+position = Vector2(-28, 436)
+
+[node name="Marker2D8" type="Marker2D" parent="Objects/CarSpawners" unique_id=1880505024]
+position = Vector2(-33, 484)
+
+[node name="Marker2D9" type="Marker2D" parent="Objects/CarSpawners" unique_id=932498570]
+position = Vector2(408, 457)
+
+[node name="Marker2D2" type="Marker2D" parent="Objects/CarSpawners" unique_id=1134435307]
+position = Vector2(-23, 225)
+
+[node name="Marker2D" type="Marker2D" parent="Objects/CarSpawners" unique_id=1831633871]
+position = Vector2(411, 204)
+
+[node name="Employees" type="Node2D" parent="." unique_id=1424319882]
+
+[node name="Employee" parent="Employees" unique_id=551613480 instance=ExtResource("5_wowpa")]
+
+[connection signal="body_entered" from="GoalZone" to="." method="_on_goal_zone_body_entered"]
