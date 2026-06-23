@@ -2,12 +2,14 @@
 
 [ext_resource type="Script" uid="uid://bl3iypm5txc2t" path="res://Scenes/employee.gd" id="1_6uwtv"]
 [ext_resource type="Texture2D" uid="uid://bkgrir378horu" path="res://graphics/player/player_simple.png" id="1_ftex2"]
+[ext_resource type="Script" uid="uid://bxg74a2ywb66r" path="res://Scenes/audio_stream_player_2d.gd" id="3_lgou1"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6uwtv"]
 radius = 6.0
 height = 16.0
 
 [node name="Employee" type="Area2D" unique_id=551613480]
+collision_layer = 4
 script = ExtResource("1_6uwtv")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1627089509]
@@ -15,3 +17,6 @@ shape = SubResource("CapsuleShape2D_6uwtv")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1351352869]
 texture = ExtResource("1_ftex2")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=437147999]
+script = ExtResource("3_lgou1")
